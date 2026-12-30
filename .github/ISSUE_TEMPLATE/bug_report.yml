@@ -1,82 +1,113 @@
 name: Bug Report
-description: File a bug report
-title: '[Bug] '
-labels:
-  - bug
+description: Report a problem with HacKit.
+labels: ["bug"]
+
 body:
   - type: markdown
     attributes:
       value: |
-        Before opening a bug report, please search for the behaviour in the existing issues. 
-        
-        ---
-        
-        Thank you for taking the time to file a bug report. To address this bug as fast as possible, we need some information.
-  - type: input
-    id: '1'
+        **Before opening a bug report**, please check whether the issue has already been reported in [existing issues](https://github.com/anosidium/HacKit-App/issues).
+
+        Thank you for taking the time to report a bug. Please provide as much relevant information as possible to help investigate the issue.
+
+  - type: dropdown
+    id: system_environment
     attributes:
-      label: Operating System
-      description: |
-        Which operating system do you use? Please provide the version as well.
-        
-        *From the Apple menu  in the upper-left corner of your screen, choose About This Mac*.
+      label: System Environment
+      description: What type of system are you running HacKit on?
+      options:
+        - Apple silicon Mac (arm64)
+        - Intel Mac (x86_64)
+        - Hackintosh (non-Apple hardware)
+        - Virtual Machine
+        - Other (please specify in Additional Context)
+    validations:
+      required: true
+
+  - type: input
+    id: os_version
+    attributes:
+      label: macOS Version
+      description: Choose *About This Mac* from the Apple menu ().
       placeholder: e.g. macOS 12.7.6 Monterey
     validations:
       required: true
+
   - type: input
-    id: '2'
+    id: app_version
     attributes:
-      label: App Version
-      description: |
-        Please provide the app version.
-        
-        *From the HacKit menu in the upper-left corner of your screen, choose About HacKit*.
-      placeholder: e.g. 1.0
+      label: HacKit Version and Build Number
+      description: Choose *About HacKit* from the HacKit menu and provide the version and build number. If HacKit cannot be opened, provide the version if known or enter Unknown.
+      placeholder: e.g. 3.5 (32)
     validations:
       required: true
-  - type: input
-    id: '3'
+
+  - type: dropdown
+    id: installation_source
     attributes:
-      label: Build Number
-      description: |
-        Please provide the build number. The build number is not the same as the app version. It is in round brackets and is
-        next to the app version, e.g. Version 3.5 (32).
-        
-        *From the HacKit menu in the upper-left corner of your screen, choose About HacKit and copy the number in round brackets*.
-      placeholder: e.g. 1.0
+      label: Installation Source
+      description: Where did you install HacKit from?
+      options:
+        - App Store
+        - TestFlight
+        - Other (please specify in Additional Context)
+        - Not sure
+    validations:
+      required: true
+
   - type: textarea
-    id: '4'
+    id: reproduction_steps
     attributes:
       label: Reproduction Steps
-      description: |
-        Steps to reproduce the behaviour:
-        1. Go to '...'
-        2. Click on '....'
-        3. Scroll down to '....'
-        4. See error
+      description: Describe the steps that lead to the issue. If the issue cannot be reproduced consistently, describe what you were doing when it occurred.
+      placeholder: |
+        1. Launch HacKit.
+        2. Select...
+        3. Click...
+        4. Observe...
     validations:
       required: true
+
   - type: textarea
-    id: '5'
+    id: expected_behaviour
     attributes:
       label: Expected Behaviour
-      description: What did you expect?
+      description: What did you expect to happen?
+      placeholder: HacKit should...
     validations:
       required: true
+
   - type: textarea
-    id: '6'
+    id: actual_behaviour
     attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
-  - type: textarea
-    id: '7'
+      label: Actual Behaviour
+      description: What happened instead?
+      placeholder: Instead, HacKit...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
     attributes:
-      label: Screen Recordings
-      description: if applicable, add screen recordings to help explain your problem.
+      label: Frequency of Occurrence
+      description: How often does the issue occur?
+      options:
+        - Every time
+        - Intermittently
+        - Only once
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Attachments
+      description: Attach any screenshots, screen recordings or diagnostic files that may help demonstrate the issue.
+
   - type: textarea
-    id: '8'
+    id: additional_context
     attributes:
       label: Additional Context
-      description: >-
-        Add any other context about the problem here. You could upload a crash
-        report.
+      description: |
+        Provide any other relevant information, such as your Mac model, display configuration or installation source.
+
+        If using a virtual machine, please specify the host hardware and virtualisation software.
+      placeholder: Any additional information that may help investigate the issue.
