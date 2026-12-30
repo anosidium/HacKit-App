@@ -1,28 +1,47 @@
 name: Feature Request
-description: Suggest an idea for HacKit
-title: '[Feature Request] '
-labels:
-  - enhancement
+description: Suggest an idea or improvement for HacKit.
+labels: ["enhancement"]
+
 body:
   - type: markdown
     attributes:
       value: |
-        Before opening a feauture request, please search for the behaviour in the existing issues. 
-        
-        ---
-        
-        Thank you for taking the time to file a feature request. To address this feature request as fast as possible, we need some information.
+        **Before opening a feature request**, please check whether the idea has already been suggested in [existing issues](https://github.com/anosidium/HacKit-App/issues).
+
+        Thank you for taking the time to suggest an improvement. Please provide as much relevant information as possible to help understand your idea.
+
   - type: textarea
+    id: problem
     attributes:
-      label: Description
-      description: A clear and concise description of the problem or missing capability
+      label: Problem or Motivation
+      description: Describe what you would like to achieve and why it would be useful. If the request addresses an existing limitation, explain how it affects your experience.
+      placeholder: I would like to... because...
     validations:
       required: true
+
   - type: textarea
+    id: proposed_solution
     attributes:
-      label: Describe the solution you'd like
-      description: If you have a solution in mind, please describe it.
+      label: Proposed Solution
+      description: If you have a particular solution or improvement in mind, please describe it.
+      placeholder: I would like HacKit to...
+
   - type: textarea
+    id: alternatives_considered
     attributes:
-      label: Describe alternatives you've considered
-      description: Have you considered any alternative solutions or workarounds?
+      label: Alternatives Considered
+      description: Describe any alternative solutions or workarounds you have considered or tried.
+      placeholder: I have tried...
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Attachments
+      description: Attach any mockups, sketches, screenshots or screen recordings that help illustrate your idea.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Provide any other relevant information, use cases or examples that may help explain your idea.
+      placeholder: This would be particularly useful when...
